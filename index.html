@@ -41,96 +41,24 @@
     a { color: inherit; text-decoration: none; }
     .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
-    /* ---------- corners: layout picker (left), social links (right) ---------- */
-    .corner { position: fixed; bottom: 1.25rem; z-index: 10; }
-
-    .picker { left: 1.25rem; }
-    .picker > button {
-      display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
-      color: var(--subtext); background: none; border: 0; border-radius: .5rem; cursor: pointer;
-      transition: color .15s, background .15s;
+    /* ---------- layout ---------- */
+    main {
+      display: flex; flex-direction: column; align-items: center; gap: 2rem;
+      padding: clamp(1.5rem, 8vh, 5rem) 1rem 3rem;
     }
-    .picker > button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-    .picker:hover > button, .picker:focus-within > button { color: var(--accent); background: var(--mantle); }
-    .picker ul {
-      position: absolute; bottom: 100%; left: 0; list-style: none;
-      padding: .3rem; margin-bottom: .5rem; min-width: 9rem;
-      background: var(--mantle); border: 1px solid var(--surface0); border-radius: .6rem;
-      box-shadow: 0 10px 30px -12px rgb(0 0 0 / .35);
-      opacity: 0; visibility: hidden; translate: 0 .25rem;
-      transition: opacity .15s, translate .15s, visibility .15s;
-    }
-    /* invisible bridge so the list stays open while moving the mouse up */
-    .picker ul::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: .5rem; }
-    .picker:hover ul, .picker:focus-within ul { opacity: 1; visibility: visible; translate: 0 0; }
-    .picker li button {
-      display: flex; align-items: center; gap: .5rem; width: 100%;
-      font: inherit; font-size: .85rem; text-align: left; color: var(--subtext);
-      background: none; border: 0; padding: .4rem .6rem; border-radius: .4rem; cursor: pointer;
-    }
-    .picker li button::before {
-      content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: transparent;
-    }
-    .picker li button:hover, .picker li button:focus-visible { background: var(--surface0); color: var(--text); }
-    .picker li button[aria-pressed="true"] { color: var(--text); }
-    .picker li button[aria-pressed="true"]::before { background: var(--accent); }
-
-    /* ---------- shared ---------- */
-    .variant {
-      display: none; min-height: 100dvh; padding: 3rem 1rem 5rem;
-      flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
-    }
-    .variant.active { display: flex; }
 
     .avatar {
-      width: 10rem; height: 10rem; border-radius: 50%;
+      width: clamp(6rem, 25vw, 10rem); aspect-ratio: 1; border-radius: 50%;
       object-fit: cover; object-position: top;
       border: 3px solid var(--surface0);
     }
 
-    .social { right: 1.25rem; display: flex; gap: 1rem; }
+    .social { display: flex; gap: 1.25rem; }
     .social a { color: var(--subtext); transition: color .15s; }
     .social a:hover, .social a:focus-visible { color: var(--accent); }
     .social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; display: block; }
 
-    /* ---------- 1: orbit ---------- */
-    .orbit {
-      --size: min(26rem, 92vw); --r: calc(var(--size) / 2 - 1.75rem);
-      position: relative; width: var(--size); aspect-ratio: 1;
-    }
-    .orbit .ring {
-      position: absolute; inset: 1.75rem; border-radius: 50%;
-      border: 1px dashed var(--surface1);
-    }
-    .orbit .avatar { position: absolute; inset: 0; margin: auto; }
-    .orbit .spin { position: absolute; inset: 0; animation: spin 60s linear infinite; }
-    .orbit .moon {
-      position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; margin: -1.75rem;
-      transform: rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
-    }
-    .orbit .moon a {
-      position: relative; display: grid; place-items: center; width: 100%; height: 100%;
-      border-radius: 50%; background: var(--c); color: var(--base);
-      font-weight: 700; font-size: .95rem; letter-spacing: .02em;
-      animation: spin 60s linear infinite reverse;
-      transition: scale .2s, box-shadow .2s;
-    }
-    .orbit:hover .spin, .orbit:hover .moon a { animation-play-state: paused; }
-    .orbit .moon a:hover, .orbit .moon a:focus-visible {
-      scale: 1.2; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent);
-    }
-    .orbit .label {
-      position: absolute; top: calc(100% + .75rem); left: 50%; translate: -50% 0;
-      width: max-content; max-width: 14rem; padding: .5rem .75rem; text-align: center;
-      background: var(--mantle); border: 1px solid var(--surface0); border-radius: .5rem;
-      color: var(--text); font-weight: 400; font-size: .8rem; letter-spacing: 0;
-      opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 2;
-    }
-    .orbit .label b { display: block; color: var(--c); margin-bottom: .15rem; }
-    .orbit .moon a:hover .label, .orbit .moon a:focus-visible .label { opacity: 1; }
-    @keyframes spin { to { rotate: 360deg; } }
-
-    /* ---------- 2: terminal ---------- */
+    /* ---------- terminal ---------- */
     .term {
       width: min(44rem, 94vw); border-radius: .75rem; overflow: hidden;
       background: var(--mantle); border: 1px solid var(--surface0);
@@ -143,7 +71,7 @@
     .term .bar i { width: .75rem; height: .75rem; border-radius: 50%; background: var(--c); }
     .term .bar span { flex: 1; text-align: center; margin-right: 2.75rem; }
     .term pre {
-      padding: 1rem 1.25rem 1.25rem; min-height: 14rem;
+      padding: 1rem 1.25rem 1.25rem; min-height: 14rem; overflow-wrap: anywhere;
       font-size: .85rem; line-height: 1.7; white-space: pre-wrap;
     }
     .term .prompt { color: var(--green); }
@@ -156,62 +84,14 @@
       display: inline-block; width: .55em; height: 1.1em; vertical-align: text-bottom;
       background: var(--text); animation: blink 1s steps(1) infinite;
     }
-    @media (max-width: 40rem) { .term .row { grid-template-columns: 1fr; gap: 0; margin-bottom: .5rem; } .term .lang { display: none; } }
+    @media (max-width: 40rem) {
+      .term .row { grid-template-columns: 1fr; gap: 0; margin-bottom: .6rem; }
+      .term .lang { display: none; }
+      .term pre { padding: .85rem 1rem 1rem; font-size: .8rem; line-height: 1.6; }
+      .term .bar span { margin-right: 0; text-align: right; }
+    }
     @keyframes blink { 50% { opacity: 0; } }
     @keyframes fade { from { opacity: 0; translate: 0 4px; } }
-
-    /* ---------- 3: git graph ---------- */
-    .graph { width: min(36rem, 94vw); }
-    .graph .row { display: flex; align-items: center; height: 4rem; }
-    .graph svg { flex: none; width: 4.5rem; height: 4rem; overflow: visible; }
-    .graph .trunk { stroke: var(--surface1); stroke-width: 2; }
-    .graph .branch {
-      fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round;
-      stroke-dasharray: 80; stroke-dashoffset: 80;
-      animation: draw .6s ease-out forwards; animation-delay: calc(var(--i) * .15s);
-      transition: stroke-width .2s;
-    }
-    .graph .dot {
-      fill: var(--c); transform-box: fill-box; transform-origin: center; scale: 0;
-      animation: pop .3s ease-out forwards; animation-delay: calc(var(--i) * .15s + .45s);
-    }
-    .graph .text {
-      display: flex; flex-direction: column; gap: .1rem; min-width: 0;
-      opacity: 0; animation: show .4s forwards; animation-delay: calc(var(--i) * .15s + .45s);
-    }
-    .graph .head { display: flex; gap: .6rem; align-items: baseline; font-size: .85rem; }
-    .graph .hash { color: var(--overlay); }
-    .graph .ref { color: var(--c); font-weight: 600; }
-    .graph .ref::before { content: "("; color: var(--overlay); }
-    .graph .ref::after { content: ")"; color: var(--overlay); }
-    .graph .desc { font-size: .85rem; color: var(--subtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .graph a.row:hover .branch { stroke-width: 4; }
-    .graph a.row:hover .dot { filter: drop-shadow(0 0 6px var(--c)); }
-    .graph a.row:hover .ref { text-decoration: underline; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes show { from { translate: 0 4px; } to { opacity: 1; } }
-    @keyframes pop { to { scale: 1; } }
-
-    /* ---------- 4: card stack ---------- */
-    .stack { position: relative; width: 10rem; height: 13rem; margin: 1rem 0 2.5rem; }
-    .stack .card {
-      position: absolute; inset: 0; padding: 1rem; display: flex; flex-direction: column; gap: .4rem;
-      background: var(--mantle); border: 1px solid var(--surface0); border-top: 4px solid var(--c);
-      border-radius: .75rem; box-shadow: 0 10px 30px -12px rgb(0 0 0 / .35);
-      transform-origin: 50% 320%;
-      rotate: calc((var(--i) - 2) * 2deg);
-      transition: rotate .45s cubic-bezier(.2, .8, .2, 1.1), translate .25s;
-    }
-    .stack:hover .card, .stack:focus-within .card { rotate: calc((var(--i) - 2) * 9deg); }
-    .stack .card:hover, .stack .card:focus-visible { translate: 0 -1rem; z-index: 6; }
-    .stack .lang { font-size: .7rem; color: var(--c); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-    .stack .name { font-weight: 700; font-size: 1rem; word-break: break-word; }
-    .stack .desc { font-size: .78rem; color: var(--subtext); line-height: 1.4; }
-    .stack .hint { position: absolute; top: calc(100% + 1.5rem); width: 100%; text-align: center; font-size: .75rem; color: var(--overlay); transition: opacity .2s; }
-    .stack:hover .hint { opacity: 0; }
-    .stack .hint::before { content: "hover to fan out"; }
-    @media (hover: none) { .stack .hint::before { content: "tap to fan out"; } }
-    @media (max-width: 40rem) { .stack:hover .card, .stack:focus-within .card { rotate: calc((var(--i) - 2) * 5deg); } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
@@ -219,129 +99,59 @@
   </style>
 </head>
 <body>
-  <nav class="corner social">
-    <a href="https://github.com/chriha" aria-label="GitHub" rel="me">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-    </a>
-    <a href="https://twitter.com/cryoexec" aria-label="Twitter" rel="me">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-    </a>
-  </nav>
-
-  <div class="corner picker">
-    <button aria-label="Choose layout" aria-haspopup="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
-    </button>
-    <ul>
-      <li><button data-v="1">Orbit</button></li>
-      <li><button data-v="2">Terminal</button></li>
-      <li><button data-v="3">Git graph</button></li>
-      <li><button data-v="4">Cards</button></li>
-    </ul>
-  </div>
-
-  <section class="variant" data-v="1">
-    <div class="orbit">
-      <div class="ring"></div>
-      <img class="avatar" src="avatar.png" alt="Christopher Hartmann">
-      <div class="spin"></div>
-    </div>
-  </section>
-
-  <section class="variant" data-v="2">
+  <main>
     <img class="avatar" src="avatar.png" alt="Christopher Hartmann">
     <div class="term">
       <div class="bar">
         <i style="--c: var(--red)"></i><i style="--c: var(--yellow)"></i><i style="--c: var(--green)"></i>
-        <span class="mono">chris@chriha.de: ~</span>
+        <span class="mono">guest@chriha: ~</span>
       </div>
       <pre class="mono"></pre>
     </div>
-  </section>
-
-  <section class="variant" data-v="3">
-    <img class="avatar" src="avatar.png" alt="Christopher Hartmann">
-    <div class="graph"></div>
-  </section>
-
-  <section class="variant" data-v="4">
-    <img class="avatar" src="avatar.png" alt="Christopher Hartmann">
-    <div class="stack"><div class="hint"></div></div>
-  </section>
+    <nav class="social">
+      <a href="https://github.com/chriha" aria-label="GitHub" rel="me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://twitter.com/cryoexec" aria-label="Twitter" rel="me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      </a>
+    </nav>
+  </main>
 
   <script>
     const projects = [
-      { name: "lanes", short: "LA", lang: "Go", c: "mauve", desc: "Vim-style terminal UI for your daily review queue." },
-      { name: "vidl", short: "VI", lang: "Go", c: "peach", desc: "Terminal UI for downloading videos, powered by yt-dlp." },
-      { name: "claude-harness", short: "CH", lang: "Shell", c: "green", desc: "Ticket → plan → implement → review pipeline for Claude Code." },
-      { name: "laravel-starter-kit", short: "LS", lang: "Vue", c: "sky", desc: "Laravel + Vue + Inertia starter kit, with goodies." },
-      { name: "apple-music-cli", short: "AM", lang: "JavaScript", c: "pink", desc: "Manage your Apple Music playlists from the shell." },
+      { name: "lanes", lang: "Go", c: "mauve", desc: "Vim-style terminal UI for your daily review queue." },
+      { name: "claude-plugins", lang: "Shell", c: "green", desc: "My Claude Code plugin marketplace, harness included." },
+      { name: "vidl", lang: "Go", c: "peach", desc: "Terminal UI for downloading videos, powered by yt-dlp." },
+      { name: "claude-usage-line", lang: "TypeScript", c: "sky", desc: "Claude Code mod showing session, 5h and weekly usage." },
+      { name: "tines", lang: "Go", c: "teal", desc: "Safe, redundant backups to many targets from your terminal." },
+      { name: "netan", lang: "Swift", c: "blue", desc: "macOS menu-bar app showing network traffic per app." },
+      { name: "jumpbar-extension", lang: "JavaScript", c: "yellow", desc: "Arc-style command palette for Chrome and Brave." },
+      { name: "cadence", lang: "Python", c: "pink", desc: "Terminal dashboard for tasks that run on a rhythm." },
+      { name: "laravel-starter-kit", lang: "Vue", c: "red", desc: "Laravel + Vue + Inertia starter kit, with goodies." },
     ];
     const url = (p) => `https://github.com/chriha/${p.name}`;
     const vars = (p, i) => `--c: var(--${p.c}); --i: ${i}`;
 
-    // 1: orbit
-    document.querySelector(".orbit .spin").innerHTML = projects.map((p, i) => `
-      <div class="moon" style="${vars(p, i)}; --a: ${i * 72}deg">
-        <a href="${url(p)}" aria-label="${p.name}">${p.short}<span class="label"><b>${p.name}</b>${p.desc}</span></a>
-      </div>`).join("");
-
-    // 3: git graph
-    const hash = (s) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(16).padStart(7, "0").slice(0, 7);
-    document.querySelector(".graph").innerHTML = projects.map((p, i) => `
-      <a class="row" href="${url(p)}" style="${vars(p, i)}">
-        <svg viewBox="0 0 72 64">
-          <line class="trunk" x1="14" y1="${i ? 0 : 20}" x2="14" y2="64"/>
-          <path class="branch" d="M14 58 C 14 40, 46 46, 46 32"/>
-          <circle class="dot" cx="46" cy="32" r="7"/>
-        </svg>
-        <span class="text">
-          <span class="head mono"><span class="hash">${hash(p.name)}</span><span class="ref">${p.name}</span></span>
-          <span class="desc">${p.desc}</span>
-        </span>
-      </a>`).join("");
-
-    // 4: card stack
-    document.querySelector(".stack").insertAdjacentHTML("afterbegin", projects.map((p, i) => `
-      <a class="card" href="${url(p)}" style="${vars(p, i)}">
-        <span class="lang">${p.lang}</span><span class="name">${p.name}</span><span class="desc">${p.desc}</span>
-      </a>`).join(""));
-
-    // 2: terminal (typed when shown)
     const pre = document.querySelector(".term pre");
-    let run = 0;
     async function typeTerminal() {
-      const id = ++run;
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const cmd = "ls ~/projects";
       pre.innerHTML = `<div style="margin-bottom: .5rem"><span class="prompt">❯</span> <span class="cmd"></span><span class="cursor"></span></div>`;
       await sleep(400);
       for (const ch of cmd) {
-        if (id !== run) return;
         pre.querySelector(".cmd").textContent += ch;
         await sleep(55 + Math.random() * 60);
       }
       await sleep(300);
       pre.querySelector(".cursor").remove();
       for (const [i, p] of projects.entries()) {
-        if (id !== run) return;
         pre.insertAdjacentHTML("beforeend", `<span class="row" style="${vars(p, i)}"><span class="lang">${p.lang}</span><a href="${url(p)}">${p.name}/</a><span class="cmt"># ${p.desc}</span></span>`);
         await sleep(90);
       }
       pre.insertAdjacentHTML("beforeend", `<div style="margin-top: .5rem"><span class="prompt">❯</span> <span class="cursor"></span></div>`);
     }
-
-    // layout: random on load, selectable via the picker
-    function show(v) {
-      document.querySelectorAll(".variant").forEach((s) => s.classList.toggle("active", s.dataset.v === v));
-      document.querySelectorAll(".picker li button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
-      // restart entrance animations
-      const s = document.querySelector(`.variant[data-v="${v}"]`);
-      s.querySelectorAll(".branch, .dot, .graph .text").forEach((el) => { el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
-      if (v === "2") typeTerminal(); else run++;
-    }
-    document.querySelectorAll(".picker li button").forEach((b) => b.addEventListener("click", () => { show(b.dataset.v); b.blur(); }));
-    show(String(1 + Math.floor(Math.random() * 4)));
+    typeTerminal();
   </script>
 </body>
 </html>
