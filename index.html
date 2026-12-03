@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +10,53 @@
   <style>
     /* Catppuccin Latte */
     :root {
-      --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
-      --text: #4c4f69; --subtext: #6c6f85; --overlay: #9ca0b0;
-      --surface0: #ccd0da; --surface1: #bcc0cc;
-      --mauve: #8839ef; --peach: #fe640b; --green: #40a02b; --sky: #04a5e5;
-      --pink: #ea76cb; --blue: #1e66f5; --yellow: #df8e1d; --red: #d20f39; --teal: #179299;
+      --base: #eff1f5;
+      --mantle: #e6e9ef;
+      --crust: #dce0e8;
+      --text: #4c4f69;
+      --subtext: #6c6f85;
+      --overlay: #9ca0b0;
+      --surface0: #ccd0da;
+      --surface1: #bcc0cc;
+      --mauve: #8839ef;
+      --peach: #fe640b;
+      --green: #40a02b;
+      --sky: #04a5e5;
+      --pink: #ea76cb;
+      --blue: #1e66f5;
+      --yellow: #df8e1d;
+      --red: #d20f39;
+      --teal: #179299;
       --accent: var(--mauve);
     }
 
     /* Catppuccin Mocha */
     @media (prefers-color-scheme: dark) {
       :root {
-        --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
-        --text: #cdd6f4; --subtext: #a6adc8; --overlay: #6c7086;
-        --surface0: #313244; --surface1: #45475a;
-        --mauve: #cba6f7; --peach: #fab387; --green: #a6e3a1; --sky: #89dceb;
-        --pink: #f5c2e7; --blue: #89b4fa; --yellow: #f9e2af; --red: #f38ba8; --teal: #94e2d5;
+        --base: #1e1e2e;
+        --mantle: #181825;
+        --crust: #11111b;
+        --text: #cdd6f4;
+        --subtext: #a6adc8;
+        --overlay: #6c7086;
+        --surface0: #313244;
+        --surface1: #45475a;
+        --mauve: #cba6f7;
+        --peach: #fab387;
+        --green: #a6e3a1;
+        --sky: #89dceb;
+        --pink: #f5c2e7;
+        --blue: #89b4fa;
+        --yellow: #f9e2af;
+        --red: #f38ba8;
+        --teal: #94e2d5;
       }
     }
 
-    * { margin: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      box-sizing: border-box;
+    }
 
     body {
       min-height: 100dvh;
@@ -38,66 +66,382 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-    .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
 
     /* ---------- layout ---------- */
     main {
-      display: flex; flex-direction: column; align-items: center; gap: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
       padding: clamp(1.5rem, 8vh, 5rem) 1rem 3rem;
     }
 
     .avatar {
-      width: clamp(6rem, 25vw, 10rem); aspect-ratio: 1; border-radius: 50%;
-      object-fit: cover; object-position: top;
+      width: clamp(6rem, 25vw, 10rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
       border: 3px solid var(--surface0);
     }
 
-    .social { display: flex; gap: 1.25rem; }
-    .social a { color: var(--subtext); transition: color .15s; }
-    .social a:hover, .social a:focus-visible { color: var(--accent); }
-    .social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; display: block; }
+    .social {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .social a {
+      color: var(--subtext);
+      transition: color .15s;
+    }
+
+    .social a:hover,
+    .social a:focus-visible {
+      color: var(--accent);
+    }
+
+    .social svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+      display: block;
+    }
 
     /* ---------- terminal ---------- */
     .term {
-      width: min(44rem, 94vw); border-radius: .75rem; overflow: hidden;
-      background: var(--mantle); border: 1px solid var(--surface0);
+      width: min(44rem, 94vw);
+      border-radius: .75rem;
+      overflow: hidden;
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
       box-shadow: 0 20px 50px -20px rgb(0 0 0 / .35);
     }
+
     .term .bar {
-      display: flex; align-items: center; gap: .5rem; padding: .65rem .9rem;
-      background: var(--crust); font-size: .75rem; color: var(--overlay);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem .9rem;
+      background: var(--crust);
+      font-size: .75rem;
+      color: var(--overlay);
     }
-    .term .bar i { width: .75rem; height: .75rem; border-radius: 50%; background: var(--c); }
-    .term .bar span { flex: 1; text-align: center; margin-right: 2.75rem; }
+
+    .term .bar i {
+      width: .75rem;
+      height: .75rem;
+      border-radius: 50%;
+      background: var(--c);
+    }
+
+    .term .bar span {
+      flex: 1;
+      text-align: center;
+      margin-right: 2.75rem;
+    }
+
     .term pre {
-      padding: 1rem 1.25rem 1.25rem; min-height: 14rem; overflow-wrap: anywhere;
-      font-size: .85rem; line-height: 1.7; white-space: pre-wrap;
+      padding: 1rem 1.25rem 1.25rem;
+      min-height: 14rem;
+      overflow-wrap: anywhere;
+      font-size: .85rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
     }
-    .term .prompt { color: var(--green); }
-    .term .row { display: grid; grid-template-columns: 6rem 11rem 1fr; margin-bottom: .35rem; gap: 1rem; animation: fade .25s both; }
-    .term .row a { color: var(--c); font-weight: 600; }
-    .term .row a:hover { text-decoration: underline; }
-    .term .lang { color: var(--overlay); }
-    .term .cmt { color: var(--overlay); font-style: italic; }
+
+    .term .prompt {
+      color: var(--green);
+    }
+
+    .term .row {
+      display: grid;
+      grid-template-columns: 6rem 11rem 1fr;
+      margin-bottom: .35rem;
+      gap: 1rem;
+      animation: fade .25s both;
+    }
+
+    .term .row a {
+      color: var(--c);
+      font-weight: 600;
+    }
+
+    .term .row a:hover {
+      text-decoration: underline;
+    }
+
+    .term .lang {
+      color: var(--overlay);
+    }
+
+    .term .cmt {
+      color: var(--overlay);
+      font-style: italic;
+    }
+
     .term .cursor {
-      display: inline-block; width: .55em; height: 1.1em; vertical-align: text-bottom;
-      background: var(--text); animation: blink 1s steps(1) infinite;
+      display: inline-block;
+      width: .55em;
+      height: 1.1em;
+      vertical-align: text-bottom;
+      background: var(--text);
+      animation: blink 1s steps(1) infinite;
     }
+
+    /* neofetch-style about block */
+    .term .fetch {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: center;
+      margin: .25rem 0 1.25rem;
+    }
+
+    .term .art {
+      white-space: pre;
+      line-height: 1.2;
+      color: var(--blue);
+      animation: fade .4s both;
+    }
+
+    .term .art .lit {
+      color: var(--yellow);
+    }
+
+    .term .art .river {
+      color: var(--sky);
+      animation: drift 3s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    .term .art .tag {
+      color: var(--overlay);
+      font-style: italic;
+    }
+
+    .term .info {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 1rem;
+      line-height: 1.6;
+      min-width: 0;
+    }
+
+    .term .info>* {
+      animation: fade .25s both;
+      animation-delay: calc(var(--i) * 70ms);
+    }
+
+    .term .info .head {
+      grid-column: 1 / -1;
+    }
+
+    .term .info .head b {
+      color: var(--accent);
+    }
+
+    .term .info .rule {
+      grid-column: 1 / -1;
+      height: 0;
+      border-top: 1px dashed var(--surface1);
+      margin: .35rem 0 .45rem;
+    }
+
+    .term .info .k {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .term .info .note {
+      grid-column: 1 / -1;
+      margin-top: .35rem;
+    }
+
+    .term .swatches {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: .3rem;
+      margin-top: .6rem;
+    }
+
+    .term .swatches i {
+      width: 1.35rem;
+      height: .8rem;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    /* ---------- interactive shell ---------- */
+    .term .line {
+      position: relative;
+      display: block;
+      cursor: text;
+    }
+
+    .term .stdin {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+      border: 0;
+      padding: 0;
+      font-size: 16px; /* keeps iOS from zooming on focus */
+      background: transparent;
+      color: transparent;
+      caret-color: transparent;
+    }
+
+    .term .line:not(:focus-within) .cursor {
+      opacity: .35;
+      animation: none;
+    }
+
+    .term .out {
+      margin: .15rem 0 .6rem;
+      animation: fade .2s both;
+    }
+
+    .term .out.tight {
+      margin: 0;
+    }
+
+    .term .out a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .term .hl {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .term .ok {
+      color: var(--green);
+    }
+
+    .term .err {
+      color: var(--red);
+    }
+
+    .term .warn {
+      color: var(--yellow);
+    }
+
+    .term .help {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 1.25rem;
+    }
+
+    .term.shake {
+      animation: shake .4s;
+    }
+
+    .term.party {
+      animation: party 3s linear infinite;
+    }
+
+    @keyframes shake {
+      20%, 60% {
+        translate: -6px 0;
+      }
+
+      40%, 80% {
+        translate: 6px 0;
+      }
+    }
+
+    @keyframes party {
+      to {
+        filter: hue-rotate(360deg);
+      }
+    }
+
     @media (max-width: 40rem) {
-      .term .row { grid-template-columns: 1fr; gap: 0; margin-bottom: .6rem; }
-      .term .lang { display: none; }
-      .term pre { padding: .85rem 1rem 1rem; font-size: .8rem; line-height: 1.6; }
-      .term .bar span { margin-right: 0; text-align: right; }
+      .term .fetch {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .9rem;
+      }
+
+      .term .art {
+        font-size: .75rem;
+      }
+
+      .term .info {
+        column-gap: .75rem;
+      }
+
+      .term .swatches i {
+        width: 1.1rem;
+      }
+
+      .term .coords {
+        display: none;
+      }
+
+      .term .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-bottom: .6rem;
+      }
+
+      .term .lang {
+        display: none;
+      }
+
+      .term pre {
+        padding: .85rem 1rem 1rem;
+        font-size: .8rem;
+        line-height: 1.6;
+      }
+
+      .term .bar span {
+        margin-right: 0;
+        text-align: right;
+      }
     }
-    @keyframes blink { 50% { opacity: 0; } }
-    @keyframes fade { from { opacity: 0; translate: 0 4px; } }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        translate: 0 4px;
+      }
+    }
+
+    @keyframes drift {
+      to {
+        translate: .5ch 0;
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
     <img class="avatar" src="avatar.png" alt="Christopher Hartmann">
@@ -110,48 +454,319 @@
     </div>
     <nav class="social">
       <a href="https://github.com/chriha" aria-label="GitHub" rel="me">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+        </svg>
       </a>
       <a href="https://twitter.com/cryoexec" aria-label="Twitter" rel="me">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+        </svg>
       </a>
     </nav>
   </main>
 
   <script>
     const projects = [
-      { name: "lanes", lang: "Go", c: "mauve", desc: "Vim-style terminal UI for your daily review queue." },
-      { name: "claude-plugins", lang: "Shell", c: "green", desc: "My Claude Code plugin marketplace, harness included." },
-      { name: "vidl", lang: "Go", c: "peach", desc: "Terminal UI for downloading videos, powered by yt-dlp." },
-      { name: "claude-usage-line", lang: "TypeScript", c: "sky", desc: "Claude Code mod showing session, 5h and weekly usage." },
-      { name: "tines", lang: "Go", c: "teal", desc: "Safe, redundant backups to many targets from your terminal." },
-      { name: "netan", lang: "Swift", c: "blue", desc: "macOS menu-bar app showing network traffic per app." },
-      { name: "jumpbar-extension", lang: "JavaScript", c: "yellow", desc: "Arc-style command palette for Chrome and Brave." },
-      { name: "cadence", lang: "Python", c: "pink", desc: "Terminal dashboard for tasks that run on a rhythm." },
-      { name: "laravel-starter-kit", lang: "Vue", c: "red", desc: "Laravel + Vue + Inertia starter kit, with goodies." },
+      {name: "lanes", lang: "Go", c: "mauve", desc: "Vim-style terminal UI for your daily review queue."},
+      {name: "claude-plugins", lang: "Shell", c: "green", desc: "My Claude Code plugin marketplace, harness included."},
+      {name: "vidl", lang: "Go", c: "peach", desc: "Terminal UI for downloading videos, powered by yt-dlp."},
+      {name: "claude-usage-line", lang: "TypeScript", c: "sky", desc: "Claude Code mod showing session, 5h and weekly usage."},
+      {name: "tines", lang: "Go", c: "teal", desc: "Safe, redundant backups to many targets from your terminal."},
+      {name: "netan", lang: "Swift", c: "blue", desc: "macOS menu-bar app showing network traffic per app."},
+      {name: "jumpbar-extension", lang: "JavaScript", c: "yellow", desc: "Arc-style command palette for Chrome and Brave."},
+      {name: "cadence", lang: "Python", c: "pink", desc: "Terminal dashboard for tasks that run on a rhythm."},
+      {name: "laravel-starter-kit", lang: "Vue", c: "red", desc: "Laravel + Vue + Inertia starter kit, with goodies."},
     ];
     const url = (p) => `https://github.com/chriha/${p.name}`;
     const vars = (p, i) => `--c: var(--${p.c}); --i: ${i}`;
 
-    const pre = document.querySelector(".term pre");
-    async function typeTerminal() {
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const cmd = "ls ~/projects";
-      pre.innerHTML = `<div style="margin-bottom: .5rem"><span class="prompt">❯</span> <span class="cmd"></span><span class="cursor"></span></div>`;
-      await sleep(400);
-      for (const ch of cmd) {
-        pre.querySelector(".cmd").textContent += ch;
-        await sleep(55 + Math.random() * 60);
-      }
-      await sleep(300);
-      pre.querySelector(".cursor").remove();
+    // ~/.about — the not-too-personal bits
+    const startYear = 2006;
+    const about = [
+      ["Location", "Frankfurt am Main (area), DE <span class=\"cmt coords\">(50.11°N 8.68°E)</span>"],
+      ["Uptime", `${new Date().getFullYear() - startYear} years of shipping software`],
+      ["Role", "Software Engineer <span class=\"cmt\">→</span> Agentic Engineer"],
+      ["Focus", "AI harnesses, agentic workflows, coding agents"],
+      ["Stack", "LLMs · MCP · evals · context engineering"],
+      ["Fuel", "Peach Iced Tea, Spekulatius &amp; Coffee"],
+    ];
+    // Mainhattan: Commerzbank Tower, Messeturm, Main Tower & friends, over the Main
+    const skyline = [
+      String.raw`        |     .         `,
+      String.raw`   .    |    /\     |   `,
+      String.raw`  _|_  /#\   ||    _|_  `,
+      String.raw` |#:#| |:|  |##|  |:#:| `,
+      String.raw` |:#:|_|#|__|::|__|#:#| `,
+      String.raw`_|#:#|#|:|##|#:|::|:#:|_`,
+    ];
+    const artHTML = () =>
+      skyline.map((l) => l.replace(/#/g, '<span class="lit">#</span>')).join("\n") +
+      `\n<span class="river">~~~~~~~~~~~~~~~~~~~~~~~~</span>\n<span class="river"> ~ ~  ~ ~  ~ ~  ~ ~  ~ </span>\n<span class="tag">      ~ mainhattan ~</span>`;
+    const infoHTML = () => {
+      let i = 0;
+      const d = () => `style="--i: ${i++}"`;
+      const swatches = ["red", "peach", "yellow", "green", "teal", "sky", "blue", "mauve", "pink"]
+        .map((c) => `<i style="--c: var(--${c})"></i>`).join("");
+      return `<div class="info">` +
+        `<span class="head" ${d()}><b>chriha</b>@<b>mainhattan</b></span>` +
+        `<span class="rule" ${d()}></span>` +
+        about.map(([k, v]) => `<span class="k" ${d()}>${k}</span><span ${d()}>${v}</span>`).join("") +
+        `<span class="note cmt" ${d()}># The machines came for the code, so now I build their harnesses.</span>` +
+        `<span class="swatches" ${d()}>${swatches}</span>` +
+        `</div>`;
+    };
+
+    const term = document.querySelector(".term");
+    const pre = term.querySelector("pre");
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const esc = (str) => str.replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+    const out = (html = "", cls = "") => pre.insertAdjacentHTML("beforeend", `<div class="out ${cls}">${html}</div>`);
+
+    const printFetch = () =>
+      pre.insertAdjacentHTML("beforeend", `<div class="fetch"><div class="art" aria-hidden="true">${artHTML()}</div>${infoHTML()}</div>`);
+
+    async function printProjects(paced = true) {
       for (const [i, p] of projects.entries()) {
         pre.insertAdjacentHTML("beforeend", `<span class="row" style="${vars(p, i)}"><span class="lang">${p.lang}</span><a href="${url(p)}">${p.name}/</a><span class="cmt"># ${p.desc}</span></span>`);
-        await sleep(90);
+        if (paced) await sleep(90);
       }
-      pre.insertAdjacentHTML("beforeend", `<div style="margin-top: .5rem"><span class="prompt">❯</span> <span class="cursor"></span></div>`);
     }
+
+    async function typeTerminal() {
+      async function run(cmd) {
+        pre.insertAdjacentHTML("beforeend", `<div style="margin-bottom: .5rem"><span class="prompt">❯</span> <span class="cmd"></span><span class="cursor"></span></div>`);
+        const line = pre.lastElementChild;
+        await sleep(400);
+        for (const ch of cmd) {
+          line.querySelector(".cmd").textContent += ch;
+          await sleep(55 + Math.random() * 60);
+        }
+        await sleep(300);
+        line.querySelector(".cursor").remove();
+      }
+
+      pre.innerHTML = "";
+      await run("neofetch");
+      printFetch();
+      await sleep(900);
+
+      await run("ls ~/projects");
+      await printProjects();
+      out(`<span class="cmt"># psst… this terminal actually works. type 'help'.</span>`);
+      prompt();
+    }
+
+    // ---------- the shell ----------
+    const history = [];
+    const isFriday = () => new Date().getDay() === 5;
+    const cowsay = (text) => {
+      const t = text || "Moo. Try 'help'.";
+      const bar = "-".repeat(t.length + 2);
+      return ` ${"_".repeat(t.length + 2)}\n< ${esc(t)} >\n ${bar}\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||`;
+    };
+    const bembel = String.raw`      _______
+     /       \__
+    | ~ ~ ~ ~ |  \
+    |  ~ ~ ~  |   |
+    | ~ ~ ~ ~ |__/
+     \_______/`;
+
+    const commands = {
+      help: () => out(
+        `<div class="help">` +
+        [["neofetch", "who's this guy?"], ["ls", "list projects"], ["open &lt;project&gt;", "open a project on GitHub"],
+         ["contact", "where to find me"], ["history", "what you typed so far"], ["clear", "wipe the slate (or ctrl+l)"]]
+          .map(([c, d]) => `<span class="hl">${c}</span><span class="cmt">${d}</span>`).join("") +
+        `</div><span class="cmt"># there are a few more. curiosity is a feature. (tab completes)</span>`),
+      neofetch: () => printFetch(),
+      ls: (args) => {
+        if (/(^|\s)-\w*a/.test(args)) return out(`.  ..  <span class="warn">.ebbelwoi</span>  <span class="warn">.plans</span>  <span class="hl">projects/</span>`);
+        if (!args || /projects\/?$/.test(args)) return printProjects(false);
+        out(`ls: ${esc(args)}: No such file or directory`, "err");
+      },
+      open: (args) => {
+        const p = projects.find((p) => p.name === args.replace(/\/$/, ""));
+        if (!p) return out(args ? `open: no project named '${esc(args)}'` : "usage: open &lt;project&gt;", "err");
+        window.open(url(p), "_blank", "noopener");
+        out(`<span class="ok">✓</span> opening <a href="${url(p)}" target="_blank" rel="noopener">github.com/chriha/${p.name}</a>`);
+      },
+      cd: (args) => out(!args || args === "~" ? "" : args.startsWith("..")
+        ? "You're already at the top. It's a nice view from here."
+        : `cd: this is a static page, there's nowhere to go.\n<span class="cmt"># try 'open ${esc(args.replace(/\/$/, ""))}'</span>`),
+      cat: (args) => {
+        const files = {
+          ".plans": "1. teach agents to write the tests\n2. teach agents to read the tests\n3. review what they did anyway\n4. nap",
+          ".ebbelwoi": `<span style="color: var(--blue)">${bembel}</span>\nOne Bembel of Ebbelwoi, on the house. <span class="hl">Prost!</span>`,
+        };
+        if (!args) return out(" /\\_/\\\n( o.o )\n > ^ <   meow. (cat needs a file)");
+        out(files[args] ?? `cat: ${esc(args)}: No such file or directory`, files[args] ? "" : "err");
+      },
+      contact: () => out(`github   <a href="https://github.com/chriha" target="_blank" rel="me noopener">github.com/chriha</a>\ntwitter  <a href="https://twitter.com/cryoexec" target="_blank" rel="me noopener">@cryoexec</a>`),
+      history: () => out(history.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join("\n")),
+      clear: () => { pre.innerHTML = ""; },
+      whoami: () => out("guest. but make yourself at home."),
+      pwd: () => out("/home/guest"),
+      date: () => out(new Date().toString()),
+      uptime: () => out(`up ${new Date().getFullYear() - startYear} years, 0 regrets, load average: ☕ ☕ ☕`),
+      echo: (args) => out(esc(args)),
+      sudo: (args) => /^make me a sandwich$/i.test(args)
+        ? out("Okay.")
+        : out(`[sudo] password for guest: \nguest is not in the sudoers file. This incident will be reported.`, "err"),
+      make: (args) => /^me a sandwich$/i.test(args) ? out("What? Make it yourself.")
+        : /coffee|tea/i.test(args) ? commands.coffee()
+        : out(`make: *** No rule to make target '${esc(args || "sense")}'.  Stop.`, "err"),
+      rm: async (args) => {
+        if (!/-\w*r\w*f|-\w*f\w*r/.test(args)) return out("rm: refusing to delete anything on a personal homepage", "err");
+        term.classList.add("shake");
+        await sleep(400);
+        term.classList.remove("shake");
+        out("Permission denied. Also: rude.", "err");
+      },
+      exit: () => out("There is no escape. (Closing the tab works though.)"),
+      vim: () => out("Entering vim… just kidding. You'd never make it out alive."),
+      emacs: () => out("vim users have entered the chat."),
+      nano: () => out("Respectable. Honest. Underrated."),
+      ":q": () => out("You're not even in vim. Muscle memory is a beautiful thing."),
+      gude: () => out(`<span class="hl">Gude!</span> <span class="cmt"># Frankfurt for "hey, how's it going?"</span>`),
+      ebbelwoi: () => commands.cat(".ebbelwoi"),
+      "grie soss": () => out(`Frankfurter Grie Soß needs exactly seven herbs:\n` +
+        ["Borretsch", "Kerbel", "Kresse", "Petersilie", "Pimpinelle", "Sauerampfer", "Schnittlauch"].map((h) => `  <span class="ok">✓</span> ${h}`).join("\n") +
+        `\n<span class="cmt"># six is a salad. eight is a scandal.</span>`),
+      weather: () => out("Frankfurt: overcast, with a chance of overcast."),
+      coffee: async () => {
+        out("brewing…", "cmt");
+        await sleep(900);
+        out("418 I'm a teapot. Peach iced tea it is.", "warn");
+      },
+      claude: async () => {
+        for (const [msg, ms] of [["Reading your request…", 500], ["Spawning 3 sub-agents…", 700], ["Sub-agents are arguing about tabs vs. spaces…", 1100], ["Running evals…", 600]]) {
+          out(`<span class="hl">●</span> ${msg}`, "tight");
+          await sleep(ms);
+        }
+        out(`<span class="ok">✓</span> Done. 0 lines written, 1 vibe shipped.\n<span class="cmt"># it's a static page. the real harness lives in ~/projects/claude-plugins</span>`);
+      },
+      git: (args) => /push.*(-f|--force)/.test(args)
+        ? out(isFriday() ? "It's Friday. Absolutely not." : "Bold. Respect. Don't make it a habit.", "warn")
+        : /^blame/.test(args) ? out("It was the AI. (It's always the AI now.)")
+        : out("fatal: not a git repository. it's a website, but I like the instinct.", "err"),
+      cowsay: (args) => out(cowsay(args)),
+      ping: () => out("pong"),
+      42: () => out("Yes. But what was the question?"),
+      xyzzy: () => out("Nothing happens."),
+      man: () => out("No manual entry. Try 'help', it's friendlier."),
+    };
+    // aliases
+    Object.assign(commands, {
+      vi: commands.vim, nvim: commands.vim, ":wq": commands[":q"], ":q!": commands[":q"], ":x": commands[":q"],
+      hi: commands.gude, hello: commands.gude, hey: commands.gude, hallo: commands.gude, moin: commands.gude,
+      apfelwein: commands.ebbelwoi, "gruene sosse": commands["grie soss"], "grüne soße": commands["grie soss"],
+      tea: commands.coffee, ai: commands.claude, ask: commands.claude, logout: commands.exit, quit: commands.exit,
+      dir: commands.ls, ll: () => commands.ls("-la"), about: commands.neofetch, social: commands.contact, socials: commands.contact,
+    });
+
+    let unknownCount = 0;
+    async function exec(raw) {
+      const input = raw.trim();
+      if (!input) return;
+      history.push(input);
+      const lower = input.toLowerCase();
+      // multi-word commands first (e.g. "grie soss"), then "cmd args"
+      const name = Object.keys(commands).find((c) => c.includes(" ") && lower === c) ?? lower.split(/\s+/)[0];
+      const args = input.slice(name.length).trim();
+      const fn = commands[name];
+      if (fn) return fn(args);
+      out(`zsh: command not found: ${esc(input.split(/\s+/)[0])}` + (unknownCount++ === 0 ? `\n<span class="cmt"># try 'help'</span>` : ""), "err");
+    }
+
+    function complete(value) {
+      const [first, ...rest] = value.split(" ");
+      const pool = rest.length ? projects.map((p) => `${first} ${p.name}`) : Object.keys(commands).filter((c) => !c.startsWith(":"));
+      const hits = pool.filter((c) => c.startsWith(value));
+      if (hits.length === 1) return hits[0] + (rest.length ? "" : " ");
+      if (hits.length > 1) {
+        out(hits.map((h) => h.split(" ").pop()).join("  "), "cmt");
+        return hits.reduce((a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return a.slice(0, i); });
+      }
+      return value;
+    }
+
+    function prompt(focus = false) {
+      pre.insertAdjacentHTML("beforeend",
+        `<label class="line"><span class="prompt">❯</span> <span class="typed"></span><span class="cursor"></span>` +
+        `<input class="stdin" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal input"></label>`);
+      const line = pre.lastElementChild;
+      const input = line.querySelector("input");
+      const typed = line.querySelector(".typed");
+      const set = (v) => { input.value = v; typed.textContent = v; };
+      let hIdx = history.length;
+
+      input.addEventListener("input", () => { typed.textContent = input.value; });
+      input.addEventListener("keydown", async (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const value = input.value;
+          input.remove();
+          line.querySelector(".cursor").remove();
+          await exec(value);
+          prompt(true);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          hIdx = Math.max(0, Math.min(history.length, hIdx + (e.key === "ArrowUp" ? -1 : 1)));
+          set(history[hIdx] ?? "");
+        } else if (e.key === "Tab" && input.value) {
+          e.preventDefault();
+          {
+            set(complete(input.value));
+            pre.appendChild(line); // keep the prompt below any completion listing
+            input.focus();
+          }
+        } else if (e.ctrlKey && e.key === "l") {
+          e.preventDefault();
+          pre.innerHTML = "";
+          prompt(true);
+        } else if (e.ctrlKey && e.key === "c") {
+          e.preventDefault();
+          input.remove();
+          line.querySelector(".cursor").remove();
+          typed.textContent += "^C";
+          prompt(true);
+        }
+      });
+      if (focus) {
+        input.focus({preventScroll: true});
+        line.scrollIntoView({block: "nearest"});
+      }
+    }
+
+    // click anywhere in the terminal to type (unless selecting text or clicking a link)
+    term.addEventListener("click", (e) => {
+      if (e.target.closest("a") || String(getSelection())) return;
+      pre.querySelector(".stdin")?.focus({preventScroll: true});
+    });
+
+    // ↑ ↑ ↓ ↓ ← → ← → b a
+    const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let kPos = 0;
+    document.addEventListener("keydown", (e) => {
+      kPos = e.key === konami[kPos] ? kPos + 1 : e.key === konami[0] ? 1 : 0;
+      if (kPos < konami.length) return;
+      kPos = 0;
+      term.classList.toggle("party");
+      const stdin = pre.querySelector(".stdin");
+      if (e.target === stdin) {
+        e.preventDefault();
+        stdin.value = "";
+        stdin.previousElementSibling.previousElementSibling.textContent = "";
+      }
+    });
+
+    console.log("%cOh hey, a fellow DevTools opener. 👋\n%cThe terminal on this page is real, try typing 'help'.", "font: bold 14px system-ui; color: #cba6f7", "font: 12px system-ui");
+
     typeTerminal();
   </script>
 </body>
+
 </html>
