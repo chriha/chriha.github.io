@@ -470,6 +470,7 @@
 
   <script>
     const projects = [
+      {name: "handwriting", lang: "JavaScript", c: "red", desc: "Handwriting practice for kids and grown-ups, made for the Apple Pencil.", site: "https://chriha.de/handwriting"},
       {name: "lanes", lang: "Go", c: "mauve", desc: "Vim-style terminal UI for your daily review queue."},
       {name: "claude-plugins", lang: "Shell", c: "green", desc: "My Claude Code plugin marketplace, harness included."},
       {name: "vidl", lang: "Go", c: "peach", desc: "Terminal UI for downloading videos, powered by yt-dlp."},
@@ -478,7 +479,6 @@
       {name: "netan", lang: "Swift", c: "blue", desc: "macOS menu-bar app showing network traffic per app."},
       {name: "jumpbar-extension", lang: "JavaScript", c: "yellow", desc: "Arc-style command palette for Chrome and Brave."},
       {name: "cadence", lang: "Python", c: "pink", desc: "Terminal dashboard for tasks that run on a rhythm."},
-      {name: "laravel-starter-kit", lang: "Vue", c: "red", desc: "Laravel + Vue + Inertia starter kit, with goodies."},
     ];
     const url = (p) => `https://github.com/chriha/${p.name}`;
     const vars = (p, i) => `--c: var(--${p.c}); --i: ${i}`;
@@ -530,7 +530,7 @@
 
     async function printProjects(paced = true) {
       for (const [i, p] of projects.entries()) {
-        pre.insertAdjacentHTML("beforeend", `<span class="row" style="${vars(p, i)}"><span class="lang">${p.lang}</span><a href="${url(p)}">${p.name}/</a><span class="cmt"># ${p.desc}</span></span>`);
+        pre.insertAdjacentHTML("beforeend", `<span class="row" style="${vars(p, i)}"><span class="lang">${p.lang}</span><a href="${url(p)}">${p.name}/</a><span class="cmt"># ${p.desc}${p.site ? ` <a href="${p.site}">→ ${p.site.replace(/^https?:\/\//, "")}</a>` : ""}</span></span>`);
         if (paced) await sleep(90);
       }
     }
